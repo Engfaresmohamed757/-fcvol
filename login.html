@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - طالب شغل</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-briefcase me-2"></i>طالب<span>شغل</span>
+            </a>
+            
+                <div class="d-flex align-items-center">
+                    <div class="language-toggle" id="languageToggle">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">العربية</span>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <a href="index.html" class="btn btn-outline-custom me-2">
+                        <i class="fas fa-home me-2"></i><span data-translate="home">الرئيسية</span>
+                    </a>
+                </div>
+        </div>
+    </nav>
+
+    <!-- قسم تسجيل الدخول -->
+    <section class="login-container">
+        <div class="container">
+            <div class="login-card">
+                <h2 class="login-title">
+                    <i class="fas fa-sign-in-alt me-2"></i><span data-translate="loginTitle">تسجيل الدخول</span>
+                </h2>
+                
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="userType" class="form-label" data-translate="accountType">نوع الحساب</label>
+                        <select class="form-select-custom" id="userType" required onchange="toggleLoginFields()">
+                            <option value="student" data-translate="student">طالب</option>
+                            <option value="company" data-translate="company">شركة</option>
+                            <option value="admin" data-translate="admin">أدمن</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3" id="emailField">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope me-2"></i><span data-translate="email">البريد الإلكتروني</span>
+                        </label>
+                        <input type="email" class="form-control form-control-custom" id="email" 
+                               data-translate="email" placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    
+                    <div class="mb-3" id="usernameField" style="display: none;">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user me-2"></i>اسم المستخدم
+                        </label>
+                        <input type="text" class="form-control form-control-custom" id="username" 
+                               placeholder="أدخل اسم المستخدم">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock me-2"></i><span data-translate="password">كلمة المرور</span>
+                        </label>
+                        <input type="password" class="form-control form-control-custom" id="password" 
+                               data-translate="password" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe" data-translate="rememberMe">
+                            تذكرني
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary-custom w-100 mb-3">
+                        <i class="fas fa-sign-in-alt me-2"></i><span data-translate="login">تسجيل الدخول</span>
+                    </button>
+                    
+                    <div class="text-center">
+                        <a href="#" class="text-accent" data-translate="forgotPassword">نسيت كلمة المرور؟</a>
+                    </div>
+                </form>
+                
+                <div class="divider my-4" style="position: relative; text-align: center;">
+                    <span style="background-color: var(--card-bg); padding: 0 1rem; position: relative; z-index: 1; color: var(--text-secondary);">أو</span>
+                    <hr style="position: absolute; top: 50%; left: 0; right: 0; margin: 0; border-color: var(--border);">
+                </div>
+                
+                <!-- تسجيل الدخول عبر Google -->
+                <div class="mb-3">
+                    <div id="googleSignInButton" class="w-100 mb-2"></div>
+                    <button type="button" class="btn btn-outline-danger w-100" onclick="signInWithGoogle()" style="border-color: #DB4437; color: #DB4437;">
+                        <i class="fab fa-google me-2"></i>تسجيل الدخول عبر Google
+                    </button>
+                </div>
+                
+                <hr class="my-4" style="border-color: var(--border);">
+                
+                <div class="text-center">
+                    <p class="mb-2" data-translate="noAccount">ليس لديك حساب؟</p>
+                    <a href="register.html" class="btn btn-outline-custom w-100">
+                        <i class="fas fa-user-plus me-2"></i><span data-translate="register">إنشاء حساب جديد</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="copyright">
+                <p>© 2023 طالب شغل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="languages.js"></script>
+    <script src="main.js"></script>
+    <script src="google-auth.js"></script>
+    <script>
+        // معالج تبديل اللغة
+        const languageToggle = document.getElementById('languageToggle');
+        const currentLangSpan = document.getElementById('currentLang');
+        
+        if (languageToggle) {
+            languageToggle.addEventListener('click', function() {
+                const currentLang = localStorage.getItem('language') || 'ar';
+                const newLang = currentLang === 'ar' ? 'en' : 'ar';
+                applyLanguage(newLang);
+                currentLangSpan.textContent = newLang === 'ar' ? 'العربية' : 'English';
+            });
+        }
+        
+        // تحديث نص اللغة الحالية عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentLang = localStorage.getItem('language') || 'ar';
+            if (currentLangSpan) {
+                currentLangSpan.textContent = currentLang === 'ar' ? 'العربية' : 'English';
+            }
+        });
+        
+        // تبديل حقول تسجيل الدخول حسب نوع الحساب
+        function toggleLoginFields() {
+            const userType = document.getElementById('userType').value;
+            const emailField = document.getElementById('emailField');
+            const usernameField = document.getElementById('usernameField');
+            const emailInput = document.getElementById('email');
+            const usernameInput = document.getElementById('username');
+            
+            if (userType === 'admin') {
+                emailField.style.display = 'none';
+                usernameField.style.display = 'block';
+                emailInput.removeAttribute('required');
+                usernameInput.setAttribute('required', 'required');
+            } else {
+                emailField.style.display = 'block';
+                usernameField.style.display = 'none';
+                usernameInput.removeAttribute('required');
+                emailInput.setAttribute('required', 'required');
+            }
+        }
+    </script>
+</body>
+</html>
+

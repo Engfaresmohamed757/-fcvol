@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأدمن - طالب شغل</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-briefcase me-2"></i>طالب<span>شغل</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="dropdown me-3">
+                    <button class="btn btn-outline-custom dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-shield me-2"></i>الأدمن
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>الإعدادات</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="index.html"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- القائمة الجانبية -->
+            <div class="col-md-3 col-lg-2 dashboard-sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="dashboard-admin.html" class="active"><i class="fas fa-home me-2"></i>الرئيسية</a></li>
+                    <li><a href="#" onclick="showUsersManagement(); return false;"><i class="fas fa-users me-2"></i>المستخدمين</a></li>
+                    <li><a href="#" onclick="showStudentsManagement(); return false;"><i class="fas fa-user-graduate me-2"></i>الطلاب</a></li>
+                    <li><a href="#" onclick="showCompaniesManagement(); return false;"><i class="fas fa-building me-2"></i>الشركات</a></li>
+                    <li><a href="#" onclick="showJobsManagement(); return false;"><i class="fas fa-briefcase me-2"></i>الوظائف</a></li>
+                    <li><a href="#" onclick="showApprovals(); return false;"><i class="fas fa-check-circle me-2"></i>الموافقات</a></li>
+                    <li><a href="#" onclick="showStatistics(); return false;"><i class="fas fa-chart-bar me-2"></i>الإحصائيات</a></li>
+                    <li><a href="#" onclick="showSettings(); return false;"><i class="fas fa-cog me-2"></i>الإعدادات</a></li>
+                </ul>
+            </div>
+            
+            <!-- المحتوى الرئيسي -->
+            <div class="col-md-9 col-lg-10 dashboard-content">
+                <div class="dashboard-header">
+                    <h2 class="mb-0">لوحة تحكم الأدمن</h2>
+                    <p class="text-secondary mb-0">مرحباً <span id="adminName" style="color: var(--accent); font-weight: 600;">fares</span> - إدارة شاملة لمنصة طالب شغل</p>
+                </div>
+                
+                <!-- بطاقات الإحصائيات -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stats-card">
+                            <div class="icon"><i class="fas fa-users"></i></div>
+                            <div class="number">1,245</div>
+                            <div class="label">إجمالي المستخدمين</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stats-card">
+                            <div class="icon"><i class="fas fa-user-graduate"></i></div>
+                            <div class="number">892</div>
+                            <div class="label">الطلاب</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stats-card">
+                            <div class="icon"><i class="fas fa-building"></i></div>
+                            <div class="number">153</div>
+                            <div class="label">الشركات</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stats-card">
+                            <div class="icon"><i class="fas fa-briefcase"></i></div>
+                            <div class="number">456</div>
+                            <div class="label">الوظائف المنشورة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- المستخدمين الجدد -->
+                <div class="card-custom mb-4">
+                    <div class="card-header-custom">
+                        <h5><i class="fas fa-user-plus me-2"></i>المستخدمين الجدد</h5>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>البريد الإلكتروني</th>
+                                        <th>النوع</th>
+                                        <th>تاريخ التسجيل</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>أحمد محمد</td>
+                                        <td>ahmed@example.com</td>
+                                        <td><span class="badge bg-info">طالب</span></td>
+                                        <td>2024-01-15</td>
+                                        <td><span class="badge bg-success">نشط</span></td>
+                                        <td>
+                                            <a href="#" class="text-accent me-2"><i class="fas fa-eye"></i></a>
+                                            <a href="#" class="text-danger"><i class="fas fa-ban"></i></a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>شركة التقنية</td>
+                                        <td>info@tech.com</td>
+                                        <td><span class="badge bg-warning">شركة</span></td>
+                                        <td>2024-01-14</td>
+                                        <td><span class="badge bg-warning">قيد المراجعة</span></td>
+                                        <td>
+                                            <a href="#" class="text-accent me-2" onclick="approveCompany(2); return false;"><i class="fas fa-check"></i></a>
+                                            <a href="#" class="text-danger" onclick="rejectCompany(2); return false;"><i class="fas fa-times"></i></a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>سارة أحمد</td>
+                                        <td>sara@example.com</td>
+                                        <td><span class="badge bg-info">طالب</span></td>
+                                        <td>2024-01-13</td>
+                                        <td><span class="badge bg-success">نشط</span></td>
+                                        <td>
+                                            <a href="#" class="text-accent me-2"><i class="fas fa-eye"></i></a>
+                                            <a href="#" class="text-danger"><i class="fas fa-ban"></i></a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- الوظائف المعلقة -->
+                <div class="card-custom">
+                    <div class="card-header-custom">
+                        <h5><i class="fas fa-clock me-2"></i>الوظائف المعلقة للموافقة</h5>
+                    </div>
+                    <div class="card-body-custom">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="job-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="mb-0">مطور Full Stack</h6>
+                                        <span class="badge bg-warning">معلقة</span>
+                                    </div>
+                                    <p class="company mb-2">شركة الحلول الذكية</p>
+                                    <p class="text-secondary small mb-3">تم النشر منذ يومين</p>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-success flex-fill" onclick="approveJob(3)">
+                                            <i class="fas fa-check me-1"></i>موافقة
+                                        </button>
+                                        <button class="btn btn-sm btn-danger flex-fill" onclick="rejectJob(3)">
+                                            <i class="fas fa-times me-1"></i>رفض
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-custom" onclick="viewJobDetails(3)">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="job-card">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <h6 class="mb-0">مسوق رقمي</h6>
+                                        <span class="badge bg-warning">معلقة</span>
+                                    </div>
+                                    <p class="company mb-2">وكالة التسويق الرقمي</p>
+                                    <p class="text-secondary small mb-3">تم النشر منذ 3 أيام</p>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-success flex-fill" onclick="approveJob(4)">
+                                            <i class="fas fa-check me-1"></i>موافقة
+                                        </button>
+                                        <button class="btn btn-sm btn-danger flex-fill" onclick="rejectJob(4)">
+                                            <i class="fas fa-times me-1"></i>رفض
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-custom" onclick="viewJobDetails(4)">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script src="admin-functions.js"></script>
+    <script src="admin-management.js"></script>
+    <script>
+        // التحقق من تسجيل الدخول كأدمن
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const userType = localStorage.getItem('userType');
+            
+            if (!isLoggedIn || userType !== 'admin') {
+                alert('يجب تسجيل الدخول كأدمن للوصول إلى هذه الصفحة');
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            if (userData.username) {
+                const adminName = document.querySelector('.dropdown-toggle');
+                if (adminName) {
+                    adminName.innerHTML = `<i class="fas fa-user-shield me-2"></i>${userData.username}`;
+                }
+            }
+        });
+        
+        // تفعيل تسجيل الخروج
+        document.querySelectorAll('a[href="index.html"]').forEach(link => {
+            if (link.textContent.includes('تسجيل الخروج')) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('isLoggedIn');
+                    localStorage.removeItem('userType');
+                    localStorage.removeItem('userData');
+                    window.location.href = 'index.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

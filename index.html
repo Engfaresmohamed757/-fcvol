@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طالب شغل - منصة تدريب وتوظيف الطلاب</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-briefcase me-2"></i><span id="brandName">طالب</span><span id="brandName2">شغل</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon text-accent"><i class="fas fa-bars"></i></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" data-translate="home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features" data-translate="features">المميزات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="jobs.html" data-translate="jobs">الوظائف</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#training" data-translate="training">التدريب</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" data-translate="about">عن المنصة</a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <div class="language-toggle" id="languageToggle">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">العربية</span>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    
+                    <a href="login.html" class="btn btn-outline-custom me-2">
+                        <i class="fas fa-sign-in-alt me-2"></i><span data-translate="login">تسجيل الدخول</span>
+                    </a>
+                    <a href="register.html" class="btn btn-primary-custom">
+                        <i class="fas fa-user-plus me-2"></i><span data-translate="register">حساب جديد</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم الهيدر الرئيسي -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title"><span data-translate="heroTitle">بوابتك نحو</span> <span data-translate="heroTitleSpan">فرص العمل</span> <span id="heroTitleRest">والتدريب المتميز</span></h1>
+                    <p class="hero-subtitle" data-translate="heroSubtitle">
+                        منصة "طالب شغل" توفر للطلاب والخريجين الجدد في العالم العربي فرص تدريب وتوظيف مع شركات رائدة، بالإضافة إلى أدوات لبناء مسيرة مهنية ناجحة.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="register.html" class="btn btn-primary-custom">
+                            <i class="fas fa-rocket me-2"></i><span data-translate="startJourney">ابدأ رحلتك الآن</span>
+                        </a>
+                        <a href="#features" class="btn btn-outline-custom">
+                            <i class="fas fa-play-circle me-2"></i><span data-translate="learnMore">اعرف أكثر</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <img src="https://cdn.pixabay.com/photo/2018/09/27/09/22/artificial-intelligence-3706562_1280.jpg" 
+                             alt="طالب شغل" class="img-fluid rounded-3 shadow-lg" style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="py-5" id="features" style="background-color: var(--secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-translate="featuresTitle">مميزات المنصة</h2>
+                <p class="section-subtitle" data-translate="featuresSubtitle">نوفر كل ما تحتاجه لبدء مسيرتك المهنية بنجاح</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-custom feature-card" onclick="showProfileBuilder()">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-user-graduate fa-2x mb-3"></i>
+                            <h4 data-translate="profileFeature">ملف شخصي متكامل</h4>
+                        </div>
+                        <div class="card-body-custom text-center">
+                            <p data-translate="profileDesc">أنشئ ملفك الشخصي المهني وعرض مهاراتك وخبراتك بطريقة احترافية تجذب أصحاب العمل.</p>
+                            <button class="btn btn-primary-custom w-100 mt-3" onclick="event.stopPropagation(); showProfileBuilder();">
+                                <i class="fas fa-user-edit me-2"></i>إنشاء ملف شخصي
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-custom feature-card" onclick="showCVBuilder()">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-file-alt fa-2x mb-3"></i>
+                            <h4 data-translate="cvFeature">بناء السيرة الذاتية</h4>
+                        </div>
+                        <div class="card-body-custom text-center">
+                            <p data-translate="cvDesc">استخدم أداتنا الذكية لإنشاء سيرة ذاتية احترافية بتصميمات عصرية تناسب مختلف المجالات.</p>
+                            <button class="btn btn-primary-custom w-100 mt-3" onclick="event.stopPropagation(); showCVBuilder();">
+                                <i class="fas fa-file-download me-2"></i>بناء السيرة الذاتية
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-custom feature-card" onclick="showJobsFeature()">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-briefcase fa-2x mb-3"></i>
+                            <h4 data-translate="jobsFeature">وظائف متنوعة</h4>
+                        </div>
+                        <div class="card-body-custom text-center">
+                            <p data-translate="jobsDesc">تصفح مئات الفرص الوظيفية والتدريبية من شركات رائدة في مختلف التخصصات والمجالات.</p>
+                            <button class="btn btn-primary-custom w-100 mt-3" onclick="event.stopPropagation(); showJobsFeature();">
+                                <i class="fas fa-search me-2"></i>تصفح الوظائف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-custom feature-card" onclick="showProgressTracker()">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-chart-line fa-2x mb-3"></i>
+                            <h4 data-translate="trackFeature">تتبع التقدم</h4>
+                        </div>
+                        <div class="card-body-custom text-center">
+                            <p data-translate="trackDesc">تابع حالة طلبات التوظيف التي تقدمت بها وتلقى نصائح لتحسين فرصك في القبول.</p>
+                            <button class="btn btn-primary-custom w-100 mt-3" onclick="event.stopPropagation(); showProgressTracker();">
+                                <i class="fas fa-chart-bar me-2"></i>تتبع التقدم
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الوظائف -->
+    <section class="py-5" id="jobs">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-translate="jobsTitle">أحدث الوظائف المتاحة</h2>
+                <p class="section-subtitle" data-translate="jobsSubtitle">فرص عمل و تدريب من أفضل الشركات في العالم العربي</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom">
+                        <div class="card-body-custom">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge bg-success">تدريب</span>
+                                <span class="text-muted">منذ 3 أيام</span>
+                            </div>
+                            <h4 class="mb-2">مطور واجهات أمامية (React)</h4>
+                            <p class="text-accent mb-3"><i class="fas fa-building me-2"></i>شركة التقنية العربية</p>
+                            <p class="mb-3">مطلوب مطور واجهات أمامية بخبرة في React.js للانضمام لفريق تطوير منصات رقمية.</p>
+                            <div class="d-flex justify-content-between">
+                                <span><i class="fas fa-map-marker-alt me-1"></i>مصر / القاهرة</span>
+                                <button class="btn btn-link text-accent p-0" onclick="createJobModal(jobsData[2])" style="text-decoration: none;">
+                                    تقديم الآن <i class="fas fa-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom">
+                        <div class="card-body-custom">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge bg-primary">وظيفة دائمة</span>
+                                <span class="text-muted">منذ 5 أيام</span>
+                            </div>
+                            <h4 class="mb-2">مصمم واجهات مستخدم (UI/UX)</h4>
+                            <p class="text-accent mb-3"><i class="fas fa-building me-2"></i>منصة تعليمية إلكترونية</p>
+                            <p class="mb-3">نبحث عن مصمم واجهات مستخدم مبتكر للانضمام لفريق التصميم لدينا.</p>
+                            <div class="d-flex justify-content-between">
+                                <span><i class="fas fa-map-marker-alt me-1"></i>الرياض، السعودية</span>
+                                <button class="btn btn-link text-accent p-0" onclick="createJobModal(jobsData[2])" style="text-decoration: none;">
+                                    تقديم الآن <i class="fas fa-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom">
+                        <div class="card-body-custom">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge bg-success">تدريب</span>
+                                <span class="text-muted">منذ أسبوع</span>
+                            </div>
+                            <h4 class="mb-2">مطور تطبيقات الجوال</h4>
+                            <p class="text-accent mb-3"><i class="fas fa-building me-2"></i>شركة حلول الذكاء الاصطناعي</p>
+                            <p class="mb-3">فرصة تدريب لمطوري تطبيقات الجوال (React Native) للانضمام لفريق التطوير.</p>
+                            <div class="d-flex justify-content-between">
+                                <span><i class="fas fa-map-marker-alt me-1"></i>عن بُعد</span>
+                                <button class="btn btn-link text-accent p-0" onclick="createJobModal(jobsData[2])" style="text-decoration: none;">
+                                    تقديم الآن <i class="fas fa-arrow-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="jobs.html" class="btn btn-primary-custom">
+                    <i class="fas fa-list me-2"></i><span data-translate="viewAllJobs">عرض جميع الوظائف</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التدريب -->
+    <section class="py-5" id="training" style="background-color: var(--secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">برامج التدريب</h2>
+                <p class="section-subtitle">طور مهاراتك واكسب خبرة عملية مع أفضل البرامج التدريبية</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-code fa-2x mb-3"></i>
+                            <h4>تدريب برمجي</h4>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>برامج تدريبية مكثفة في تطوير الويب والبرمجة مع مشاريع عملية حقيقية.</p>
+                            <ul class="list-unstyled mt-3">
+                                <li><i class="fas fa-check text-accent me-2"></i>مشاريع عملية</li>
+                                <li><i class="fas fa-check text-accent me-2"></i>شهادات معتمدة</li>
+                                <li><i class="fas fa-check text-accent me-2"></i>إرشاد من خبراء</li>
+                            </ul>
+                            <button class="btn btn-primary-custom w-100 mt-3" onclick="showTrainingDetails(1)">
+                                <i class="fas fa-info-circle me-2"></i>عرض التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-palette fa-2x mb-3"></i>
+                            <h4>تدريب تصميم</h4>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>تعلم أساسيات التصميم الجرافيكي وواجهات المستخدم من خلال برامج تدريبية شاملة.</p>
+                            <ul class="list-unstyled mt-3">
+                                <li><i class="fas fa-check text-accent me-2"></i>أدوات احترافية</li>
+                                <li><i class="fas fa-check text-accent me-2"></i>محفظة أعمال</li>
+                                <li><i class="fas fa-check text-accent me-2"></i>فرص توظيف</li>
+                            </ul>
+                            <button class="btn btn-primary-custom w-100 mt-3" onclick="showTrainingDetails(2)">
+                                <i class="fas fa-info-circle me-2"></i>عرض التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-chart-bar fa-2x mb-3"></i>
+                            <h4>تدريب تسويق</h4>
+                        </div>
+                        <div class="card-body-custom">
+                            <p>اكتسب مهارات التسويق الرقمي والتسويق عبر وسائل التواصل الاجتماعي.</p>
+                            <ul class="list-unstyled mt-3">
+                                <li><i class="fas fa-check text-accent me-2"></i>استراتيجيات حديثة</li>
+                                <li><i class="fas fa-check text-accent me-2"></i>حملات حقيقية</li>
+                                <li><i class="fas fa-check text-accent me-2"></i>شهادات معترف بها</li>
+                            </ul>
+                            <button class="btn btn-primary-custom w-100 mt-3" onclick="showTrainingDetails(3)">
+                                <i class="fas fa-info-circle me-2"></i>عرض التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-custom btn-lg" onclick="showJobPlatforms()">
+                    <i class="fas fa-globe me-2"></i>استكشف منصات التوظيف والتدريب الأخرى
+                </button>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم أنواع الحسابات -->
+    <section class="py-5" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">أنواع الحسابات</h2>
+                <p class="section-subtitle">اختر نوع الحساب المناسب لك وابدأ رحلتك مع طالب شغل</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-user-graduate fa-3x mb-3"></i>
+                            <h3>حساب الطالب</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>إنشاء ملف شخصي متكامل</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>أداة بناء السيرة الذاتية</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>التقدم للوظائف والتدريبات</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>تتبع طلبات التوظيف</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>الحصول على نصائح مهنية</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <a href="register.html?type=student" class="btn btn-outline-custom w-100">إنشاء حساب طالب</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-building fa-3x mb-3"></i>
+                            <h3>حساب الشركة</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>نشر فرص عمل وتدريب</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>استعراض طلبات التوظيف</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>البحث عن المرشحين المناسبين</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>إدارة المقابلات والتواصل</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>تقارير وإحصائيات مفصلة</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <a href="register.html?type=company" class="btn btn-outline-custom w-100">إنشاء حساب شركة</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card-custom">
+                        <div class="card-header-custom text-center">
+                            <i class="fas fa-user-shield fa-3x mb-3"></i>
+                            <h3>حساب الأدمن</h3>
+                        </div>
+                        <div class="card-body-custom">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>إدارة المستخدمين والحسابات</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>مراقبة المحتوى والوظائف</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>تقارير وإحصائيات شاملة</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>دعم وتذليل العقبات</li>
+                                <li class="mb-2"><i class="fas fa-check text-accent me-2"></i>التحكم بإعدادات المنصة</li>
+                            </ul>
+                            <div class="text-center mt-4">
+                                <a href="#" class="btn btn-outline-custom w-100 disabled">للإدارة فقط</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="footer-title">
+                        <i class="fas fa-briefcase me-2"></i>طالب شغل
+                    </h3>
+                    <p>منصة رائدة في مجال التوظيف والتدريب للطلاب والخريجين الجدد في العالم العربي. نساعد في ربط المواهب الشابة بفرص العمل المناسبة.</p>
+                    <div class="social-icons mt-4">
+                        <a href="https://wa.me/2001010514741" target="_blank" class="text-secondary me-3" title="واتساب" style="color: #25D366 !important;">
+                            <i class="fab fa-whatsapp fa-lg"></i>
+                        </a>
+                        <a href="mailto:faresmohamed444dd@gmail.com" class="text-secondary me-3" title="البريد الإلكتروني">
+                            <i class="fas fa-envelope fa-lg"></i>
+                        </a>
+                        <a href="tel:+2001010514741" class="text-secondary me-3" title="الهاتف">
+                            <i class="fas fa-phone fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-secondary" title="إنستجرام">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <div class="footer-links">
+                        <a href="#home">الرئيسية</a>
+                        <a href="#features">المميزات</a>
+                        <a href="jobs.html">الوظائف</a>
+                        <a href="#about">عن المنصة</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-title">الحسابات</h4>
+                    <div class="footer-links">
+                        <a href="login.html">تسجيل الدخول</a>
+                        <a href="register.html">حساب طالب جديد</a>
+                        <a href="register.html?type=company">حساب شركة جديد</a>
+                        <a href="#">الدعم الفني</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h4 class="footer-title">اتصل بنا</h4>
+                    <div class="footer-links">
+                        <p><i class="fas fa-envelope me-2"></i> <a href="mailto:faresmohamed444dd@gmail.com" class="text-secondary" style="text-decoration: none;">faresmohamed444dd@gmail.com</a></p>
+                        <p><i class="fas fa-phone me-2"></i> <a href="tel:+2001010514741" class="text-secondary" style="text-decoration: none;">+20 01010514741</a></p>
+                        <p><i class="fas fa-map-marker-alt me-2"></i> مصر / القاهرة</p>
+                        <p class="mt-3">
+                            <a href="https://wa.me/2001010514741" target="_blank" class="btn btn-success btn-sm" style="background-color: #25D366; border-color: #25D366;">
+                                <i class="fab fa-whatsapp me-2"></i>تواصل عبر الواتساب
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 طالب شغل. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="languages.js"></script>
+    <script src="main.js"></script>
+    <script src="interactions.js"></script>
+    <script src="training.js"></script>
+0    <script src="features.js"></script>
+    <script>
+        // معالج تبديل اللغة
+        const languageToggle = document.getElementById('languageToggle');
+        const currentLangSpan = document.getElementById('currentLang');
+        
+        if (languageToggle) {
+            languageToggle.addEventListener('click', function() {
+                const currentLang = localStorage.getItem('language') || 'ar';
+                const newLang = currentLang === 'ar' ? 'en' : 'ar';
+                applyLanguage(newLang);
+                currentLangSpan.textContent = newLang === 'ar' ? 'العربية' : 'English';
+                
+                // تحديث اسم العلامة التجارية
+                const brandName = document.getElementById('brandName');
+                const brandName2 = document.getElementById('brandName2');
+                if (newLang === 'ar') {
+                    brandName.textContent = 'طالب';
+                    brandName2.textContent = 'شغل';
+                } else {
+                    brandName.textContent = 'Taleb';
+                    brandName2.textContent = 'Sho8l';
+                }
+                
+                // تحديث نص العنوان الإضافي
+                const heroTitleRest = document.getElementById('heroTitleRest');
+                if (heroTitleRest) {
+                    heroTitleRest.textContent = newLang === 'ar' ? 'والتدريب المتميز' : 'and Excellence';
+                }
+            });
+        }
+        
+        // تحديث نص اللغة الحالية عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentLang = localStorage.getItem('language') || 'ar';
+            if (currentLangSpan) {
+                currentLangSpan.textContent = currentLang === 'ar' ? 'العربية' : 'English';
+            }
+            
+            const brandName = document.getElementById('brandName');
+            const brandName2 = document.getElementById('brandName2');
+            if (brandName && brandName2) {
+                if (currentLang === 'ar') {
+                    brandName.textContent = 'طالب';
+                    brandName2.textContent = 'شغل';
+                } else {
+                    brandName.textContent = 'Taleb';
+                    brandName2.textContent = 'Sho8l';
+                }
+            }
+            
+            const heroTitleRest = document.getElementById('heroTitleRest');
+            if (heroTitleRest) {
+                heroTitleRest.textContent = currentLang === 'ar' ? 'والتدريب المتميز' : 'and Excellence';
+            }
+        });
+    </script>
+</body>
+</html>
+
